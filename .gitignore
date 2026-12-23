@@ -1,0 +1,6 @@
+# Python
+__pycache__/
+*.pyc
+
+# The owner's own notes
+notes.md

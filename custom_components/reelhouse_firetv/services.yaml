@@ -1,0 +1,11 @@
+send_text:
+  target:
+    entity:
+      integration: reelhouse_firetv
+      domain: remote
+  fields:
+    text:
+      required: true
+      example: "the cat in the hat"
+      selector:
+        text:

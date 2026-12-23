@@ -1,0 +1,211 @@
+# A remote for a dashboard, from Home Assistant's own cards.
+#
+# Edit a dashboard -> Add card -> Manual, and paste this in. Then replace fire_tv with your stick's name everywhere
+# (Settings -> Devices & services shows it, such as remote.living_room_tv).
+#
+# Keep an arrow pressed to scroll.
+type: vertical-stack
+cards:
+  - type: media-control
+    entity: media_player.fire_tv
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+      - type: button
+        icon: mdi:arrow-left
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: back
+      - type: button
+        icon: mdi:chevron-up
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: up
+        hold_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: up
+            hold_secs: 1.5
+      - type: button
+        icon: mdi:home
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: home
+      - type: button
+        icon: mdi:chevron-left
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: left
+        hold_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: left
+            hold_secs: 1.5
+      - type: button
+        icon: mdi:circle-outline
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: select
+      - type: button
+        icon: mdi:chevron-right
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: right
+        hold_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: right
+            hold_secs: 1.5
+      - type: button
+        icon: mdi:menu
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: menu
+      - type: button
+        icon: mdi:chevron-down
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: down
+        hold_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: down
+            hold_secs: 1.5
+      - type: button
+        icon: mdi:sleep
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: sleep
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+      - type: button
+        icon: mdi:rewind
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: rewind
+      - type: button
+        icon: mdi:play-pause
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: play_pause
+      - type: button
+        icon: mdi:fast-forward
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: forward
+      - type: button
+        icon: mdi:volume-minus
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: volume_down
+      - type: button
+        icon: mdi:volume-mute
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: mute
+      - type: button
+        icon: mdi:volume-plus
+        show_name: false
+        tap_action:
+          action: perform-action
+          perform_action: remote.send_command
+          target:
+            entity_id: remote.fire_tv
+          data:
+            command: volume_up
+  - type: button
+    name: Reelhouse
+    icon: mdi:filmstrip
+    icon_height: 40px
+    tap_action:
+      action: perform-action
+      perform_action: remote.turn_on
+      target:
+        entity_id: remote.fire_tv
+      data:
+        activity: Reelhouse

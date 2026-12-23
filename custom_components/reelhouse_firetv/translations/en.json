@@ -1,0 +1,126 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a Fire TV",
+        "description": "Pick your Fire TV, or type its address. On the Fire TV, the address is under Settings → My Fire TV → About → Network.\n\nTurn the TV on first: a PIN will show up on it, and the next page asks for it.",
+        "data": { "host": "Fire TV" },
+        "data_description": { "host": "The IP address, such as 192.168.1.50." }
+      },
+      "pair": {
+        "title": "PIN",
+        "description": "Type the PIN that {name} shows on the TV.",
+        "data": { "pin": "PIN" }
+      },
+      "reauth_confirm": {
+        "title": "Pair again",
+        "description": "{name} no longer accepts Home Assistant's pairing. Turn the TV on and go on: a new PIN will show up on it."
+      },
+      "reconfigure": {
+        "title": "Another address",
+        "description": "The address of {name}. The pairing is kept.",
+        "data": { "host": "IP address" }
+      }
+    },
+    "error": {
+      "cannot_connect": "No Fire TV answers at this address. Check that it's plugged in and on the same network.",
+      "no_pin": "The Fire TV answered, but didn't show a PIN. Restart it and try again.",
+      "wrong_pin": "That wasn't the PIN. The TV shows a new one now."
+    },
+    "abort": {
+      "already_configured": "This Fire TV was added before.",
+      "another_stick": "There's a different Fire TV at this address.",
+      "reauth_successful": "Paired again.",
+      "reconfigure_successful": "The address was changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "apps": "More apps",
+          "reelhouse": "Show what Reelhouse plays",
+          "device": "Pick another Reelhouse device",
+          "sign_in_again": "Sign in to Reelhouse again",
+          "reelhouse_off": "Stop showing what Reelhouse plays"
+        }
+      },
+      "reelhouse": {
+        "title": "Reelhouse",
+        "description": "Home Assistant can show what Reelhouse plays on {name}. It signs in the way a TV does: with a code that you approve on the next page.\n\nPick your Reelhouse server, or type its address at home.",
+        "data": { "url": "Reelhouse server" },
+        "data_description": { "url": "Such as 192.168.1.20. Add the port if it isn't 8484." }
+      },
+      "expired": {
+        "title": "The code ran out",
+        "description": "Nobody approved it in time. Go on for a new one."
+      },
+      "device": {
+        "title": "Which one is it?",
+        "description": "These TVs have Reelhouse open now. Pick the one that is {name}.",
+        "data": { "device": "Reelhouse on" }
+      },
+      "nothing_open": {
+        "title": "Open Reelhouse on the TV",
+        "description": "No TV has Reelhouse open now. Open it on {name}, then go on.\n\nIf it is open: the app there has to be signed in as the person who approved the code, or to have **Let others at home use it** on, in its settings under the phone remote."
+      },
+      "apps": {
+        "title": "Apps",
+        "description": "The Fire TV lists its own apps, but leaves some out. Add those here, one on each line, as a name and the app's id:\n\n`{example}`",
+        "data": { "extra_apps": "More apps" }
+      }
+    },
+    "progress": {
+      "approve": "Approve this code in Reelhouse:\n\n## {code}\n\nOn a phone with the Reelhouse app, open **Settings → Sign in a TV**. In a browser, it is under **Settings → Your account**."
+    },
+    "error": {
+      "bad_address": "That isn't an address.",
+      "no_reelhouse": "No Reelhouse server answers at this address. It has to be version 0.30 or newer.",
+      "bad_app_line": "This line isn't a name, an equals sign and an app's id: {line}"
+    }
+  },
+  "issues": {
+    "reelhouse_signed_out": {
+      "title": "{name} no longer shows what Reelhouse plays",
+      "description": "Reelhouse doesn't know Home Assistant's sign-in any more. To sign in again, go to **Settings → Devices & services → Reelhouse Remote for Fire TV**, open the settings of {name}, and pick **Sign in to Reelhouse again**."
+    }
+  },
+  "services": {
+    "send_text": {
+      "name": "Type text",
+      "description": "Types into the text box that's open on the Fire TV, replacing what's in it.",
+      "fields": {
+        "text": { "name": "Text", "description": "What to type." }
+      }
+    }
+  },
+  "exceptions": {
+    "another_stick": {
+      "message": "The router gave this Fire TV's address to another one. Home Assistant looks for it now, so try again in a moment."
+    },
+    "cannot_reach": {
+      "message": "The Fire TV isn't answering. If that goes on while it's plugged in, restart it."
+    },
+    "no_keyboard": {
+      "message": "No keyboard is open on the TV. Select a text box there first."
+    },
+    "not_paired": {
+      "message": "The Fire TV no longer accepts Home Assistant's pairing. Pair it again under Settings → Devices & services."
+    },
+    "only_apps": {
+      "message": "A Fire TV can only be told to open an app here, not to play \"{type}\"."
+    },
+    "reelhouse_refused": {
+      "message": "Reelhouse didn't do it: {reason}."
+    },
+    "refused": {
+      "message": "The Fire TV didn't do it: {reason}."
+    },
+    "unknown_app": {
+      "message": "There's no app called \"{app}\" in the list."
+    },
+    "unknown_button": {
+      "message": "There's no button called \"{button}\". The buttons are: {buttons}."
+    }
+  }
+}

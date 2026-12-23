@@ -1,0 +1,13 @@
+{
+  "domain": "reelhouse_firetv",
+  "name": "Reelhouse Remote for Fire TV",
+  "codeowners": ["@grimreaper-byte"],
+  "config_flow": true,
+  "dependencies": ["network"],
+  "documentation": "https://github.com/grimreaper-byte/reelhouse-home-assistant",
+  "integration_type": "device",
+  "iot_class": "assumed_state",
+  "issue_tracker": "https://github.com/grimreaper-byte/reelhouse-home-assistant/issues",
+  "requirements": [],
+  "version": "0.2.1"
+}
