@@ -1,4 +1,4 @@
-# Reelhouse Remote for Fire TV for Home Assistant
+# Reelhouse Remote for Fire TV
 
 A remote for Fire TV sticks in Home Assistant, on **Fire OS** and on the newer **Vega OS**, without ADB. If you use
 [Reelhouse](https://reelhouseapp.com), a self-hosted media server, it also shows what's playing on the stick.
