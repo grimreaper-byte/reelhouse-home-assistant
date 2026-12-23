@@ -1,6 +1,7 @@
 {
   "domain": "reelhouse_firetv",
   "name": "Reelhouse Remote for Fire TV",
+  "categories": ["media_entertainment.tv_streaming"],
   "codeowners": ["@grimreaper-byte"],
   "config_flow": true,
   "dependencies": ["network"],
